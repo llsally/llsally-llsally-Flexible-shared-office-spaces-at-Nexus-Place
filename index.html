@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>넥서스 플레이스 - 프리미엄 공유오피스</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .header .subtitle {
+            font-size: 20px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 700;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .view-photo-btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .view-photo-btn:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .price-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .price-card:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .price-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .price-card .price {
+            font-size: 36px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 15px 0;
+        }
+
+        .price-card:hover .price {
+            color: white;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .price-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .price-card:hover li {
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .price-card li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .price-card:hover li:before {
+            color: white;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-left: 5px solid #ff6b6b;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .highlight-box h3 {
+            color: #d63031;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .highlight-box p {
+            color: #2d3436;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .amenities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+
+        .amenity-item:hover {
+            background: #e9ecef;
+        }
+
+        .amenity-icon {
+            font-size: 30px;
+            margin-right: 15px;
+        }
+
+        .amenity-text {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .phone-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: block;
+            max-width: 100%;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close:hover {
+            color: #bbb;
+        }
+
+        .modal-title {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            overflow-y: auto;
+            max-height: 70vh;
+            padding: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+
+            .phone-number {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 NEXUS PLACE</h1>
+            <p class="subtitle">모든 비즈니스가 연결되는 프리미엄 공유오피스</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">💼 사무실 옵션</h2>
+                <div class="price-grid">
+                    <div class="price-card">
+                        <h3>소형 사무실</h3>
+                        <div class="price">월 30만원~</div>
+                        <ul>
+                            <li>1~2인 최적</li>
+                            <li>독립적인 업무 공간</li>
+                            <li>프라이빗 환경</li>
+                            <li>사용시간별 차등 요금</li>
+                            <li>계약기간별 할인</li>
+                        </ul>
+                        <button class="view-photo-btn" onclick="openModal('small-office')" style="margin-top: 15px;">📷 소형사무실 사진 보기</button>
+                    </div>
+                    <div class="price-card">
+                        <h3>대형 사무실</h3>
+                        <div class="price">월 50만원~</div>
+                        <ul>
+                            <li>3~6인 팀 공간</li>
+                            <li>넓은 업무 환경</li>
+                            <li>팀 프로젝트 최적</li>
+                            <li>사용시간별 차등 요금</li>
+                            <li>맞춤형 레이아웃</li>
+                        </ul>
+                        <button class="view-photo-btn" onclick="openModal('large-office')" style="margin-top: 15px;">📷 대형사무실 사진 보기</button>
+                    </div>
+                    <div class="price-card">
+                        <h3>공용 사무실</h3>
+                        <div class="price">월 3만원~</div>
+                        <ul>
+                            <li>시간제 이용 가능</li>
+                            <li>유연한 근무 시간</li>
+                            <li>네트워킹 기회</li>
+                            <li>비용 효율적</li>
+                        </ul>
+                        <button class="view-photo-btn" onclick="openModal('shared-office')" style="margin-top: 15px;">📷 공용사무실 사진 보기</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎯 특별 혜택</h3>
+                <p><strong>계약기간과 사용시간에 따라 다양한 요금제 제공!</strong><br>
+                모든 사무실 옵션은 사용시간(시간제/전일제)과 계약기간에 따라 월 이용료가 달라집니다. 최저 월 3만원부터 최대 50만원까지 귀하의 비즈니스 규모와 필요에 맞는 최적의 옵션을 선택하실 수 있습니다.</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">📋 회의실 시설</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>4인 회의실</h3>
+                        <p><strong>2시간 무료 제공</strong><br>소규모 미팅에 최적화된 프라이빗 공간으로, 모든 입주사에게 하루 2시간 무료 이용 혜택을 드립니다.</p>
+                        <button class="view-photo-btn" onclick="openModal('meeting')">📷 회의실 사진 보기</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                        <h3>6인 회의실</h3>
+                        <p><strong>2시간 무료 제공</strong><br>팀 회의나 프레젠테이션에 완벽한 중형 회의실. 최신 미팅 시설과 함께 제공됩니다.</p>
+                        <button class="view-photo-btn" onclick="openModal('meeting')">📷 회의실 사진 보기</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>추가 이용</h3>
+                        <p><strong>3시간 이상: 시간당 1만원</strong><br>장시간 회의가 필요할 때도 합리적인 가격으로 이용 가능합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">✨ 프리미엄 편의시설</h2>
+                <button class="view-photo-btn" onclick="openModal('amenities')" style="margin-bottom: 20px; font-size: 16px; padding: 12px 30px;">📷 모든 편의시설 사진 보기</button>
+                <div class="amenities">
+                    <div class="amenity-item">
+                        <div class="amenity-icon">📦</div>
+                        <div class="amenity-text">건물 내 택배 보관함</div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">☕</div>
+                        <div class="amenity-text">3층 프리미엄 휴게공간</div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🏋️</div>
+                        <div class="amenity-text">피트니스 센터</div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🖨️</div>
+                        <div class="amenity-text">프린터/복사기</div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🌊</div>
+                        <div class="amenity-text">모던한 인테리어</div>
+                    </div>
+                    <div class="amenity-item">
+                        <div class="amenity-icon">🚪</div>
+                        <div class="amenity-text">24시간 출입 가능</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🎁 특별 서비스</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📮</div>
+                        <h3>스마트 택배 시스템</h3>
+                        <p>한 건물 내에서 모든 택배를 안전하게 보관하고 수령할 수 있는 무인 택배 보관함 시스템을 갖추고 있습니다.</p>
+                        <button class="view-photo-btn" onclick="openModal('delivery')">📷 택배함 사진 보기</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏖️</div>
+                        <h3>3층 휴게 라운지</h3>
+                        <p>업무 중 재충전이 필요할 때 언제든지 이용 가능한 프리미엄 휴게공간에서 편안한 휴식을 취하세요.</p>
+                        <button class="view-photo-btn" onclick="openModal('lounge')">📷 라운지 사진 보기</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤝</div>
+                        <h3>네트워킹 공간</h3>
+                        <p>다양한 비즈니스 전문가들과 자연스럽게 교류하고 협업할 수 있는 오픈 라운지를 제공합니다.</p>
+                        <button class="view-photo-btn" onclick="openModal('lounge')">📷 공간 사진 보기</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📄</div>
+                        <h3>복사 서비스</h3>
+                        <p><strong>용지 지참 시 무료</strong><br>본인 용지 사용 시 무료, 용지 미지참 시 장당 10원으로 합리적인 가격에 이용 가능합니다.</p>
+                        <button class="view-photo-btn" onclick="openModal('facilities')">📷 시설 사진 보기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>지금 바로 시작하세요!</h2>
+            <p>NEXUS PLACE에서 여러분의 비즈니스를 한 단계 업그레이드하세요</p>
+            <div class="phone-number">📞 0507-1366-1093</div>
+            <a href="tel:0507-1366-1093" class="cta-button">전화 상담하기</a>
+        </div>
+    </div>
+
+    <!-- 모달 창들 -->
+    <div id="meetingModal" class="modal">
+        <span class="close" onclick="closeModal('meeting')">&times;</span>
+        <div class="modal-content">
+            <h2 class="modal-title">회의실 시설</h2>
+            <div class="image-gallery">
+                <img src="https://i.imgur.com/eowSCgu.jpeg" alt="4인용 회의실" class="modal-image">
+                <img src="https://i.imgur.com/XAxmlPP.jpeg" alt="6인용 회의실" class="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="deliveryModal" class="modal">
+        <span class="close" onclick="closeModal('delivery')">&times;</span>
+        <div class="modal-content">
+            <h2 class="modal-title">스마트 택배 시스템</h2>
+            <div class="image-gallery">
+                <img src="https://i.imgur.com/WSb4x5K.jpeg" alt="무인 택배 보관함" class="modal-image">
+                <img src="https://i.imgur.com/2pFHbTb.jpeg" alt="택배 접수 공간" class="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="loungeModal" class="modal">
+        <span class="close" onclick="closeModal('lounge')">&times;</span>
+        <div class="modal-content">
+            <h2 class="modal-title">휴게 공간 & 라운지</h2>
+            <div class="image-gallery">
+                <img src="https://i.imgur.com/22b1wQz.jpeg" alt="로비 휴게공간" class="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="facilitiesModal" class="modal">
+        <span class="close" onclick="closeModal('facilities')">&times;</span>
+        <div class="modal-content">
+            <h2 class="modal-title">편의 시설 - 복사 서비스</h2>
+            <div class="image-gallery">
+                <img src="https://i.imgur.com/DyijoDd.jpeg" alt="컴퓨터 및 복사기" class="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="small-officeModal" class="modal">
+        <span class="close" onclick="closeModal('small-office')">&times;</span>
+        <div class="modal-content">
+            <h2 class="modal-title">소형 사무실</h2>
+            <div class="image-gallery">
+                <img src="https://i.imgur.com/BUJHXT1.jpeg" alt="개인사무실(소형)" class="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="large-officeModal" class="modal">
+        <span class="close" onclick="closeModal('large-office')">&times;</span>
+        <div class="modal-content">
+            <h2 class="modal-title">대형 사무실</h2>
+            <div class="image-gallery">
+                <img src="https://i.imgur.com/VUQoTsi.jpeg" alt="개인사무실(대형)" class="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="shared-officeModal" class="modal">
+        <span class="close" onclick="closeModal('shared-office')">&times;</span>
+        <div class="modal-content">
+            <h2 class="modal-title">공용 사무실</h2>
+            <div class="image-gallery">
+                <img src="https://i.imgur.com/U3UerH2.jpeg" alt="공용사무실" class="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <div id="amenitiesModal" class="modal">
+        <span class="close" onclick="closeModal('amenities')">&times;</span>
+        <div class="modal-content">
+            <h2 class="modal-title">프리미엄 편의시설</h2>
+            <div class="image-gallery">
+                <img src="https://i.imgur.com/WSb4x5K.jpeg" alt="무인 택배 보관함" class="modal-image">
+                <img src="https://i.imgur.com/22b1wQz.jpeg" alt="로비 휴게공간" class="modal-image">
+                <img src="https://i.imgur.com/P7jM9FA.jpeg" alt="헬스장" class="modal-image">
+                <img src="https://i.imgur.com/DyijoDd.jpeg" alt="컴퓨터 및 복사기" class="modal-image">
+                <img src="https://i.imgur.com/jLnPowx.jpeg" alt="공용공간 화장실" class="modal-image">
+                <img src="https://i.imgur.com/8R7GaOA.jpeg" alt="엘리베이터" class="modal-image">
+                <img src="https://i.imgur.com/AXoaSe8.jpeg" alt="주차장" class="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            document.getElementById(type + 'Modal').style.display = 'block';
+        }
+
+        function closeModal(type) {
+            document.getElementById(type + 'Modal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
